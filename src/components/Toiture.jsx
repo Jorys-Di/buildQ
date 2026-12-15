@@ -3,7 +3,7 @@ import { toiture2Versants, chevrons, nombreElements } from "../engine/toiture";
 import { num, fmt } from "../format";
 import Champ from "./Champ";
 
-export default function Toiture() {
+export default function Toiture({ onAjouter }) {
   const [t, setT] = useState({
     longueur: "10", largeur: "8", pente: "30", debord: "0.5",
     entraxe: "0.6", surfaceUtile: "0.5", pertes: "10",
@@ -54,6 +54,13 @@ export default function Toiture() {
           <li>Chevrons : {resultat.parVersant} par versant ({resultat.parVersant * 2} au total)</li>
           <li><strong>Éléments de couverture : {resultat.elements}</strong></li>
         </ul>
+      )}
+      {!erreur && (
+        <button onClick={() => onAjouter({
+          designation: "Couverture", quantite: resultat.surfaceTotale, unite: "m²",
+        })}>
+          Ajouter au devis
+        </button>
       )}
     </section>
   );

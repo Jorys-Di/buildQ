@@ -3,7 +3,7 @@ import { dalleVolume, avecPertes } from "../engine/grosOeuvre";
 import { num, fmt } from "../format";
 import Champ from "./Champ";
 
-export default function Dalle() {
+export default function Dalle({ onAjouter }) {
   const [d, setD] = useState({
     longueur: "4", largeur: "3", epaisseur: "0.12", pertes: "5",
   });
@@ -36,6 +36,13 @@ export default function Dalle() {
           <li><strong>Volume : {fmt(resultat.volume)} m³</strong></li>
           <li>Volume avec pertes : {fmt(resultat.avecPertes)} m³</li>
         </ul>
+      )}
+      {!erreur && (
+        <button onClick={() => onAjouter({
+          designation: "Dalle (béton)", quantite: resultat.volume, unite: "m³",
+        })}>
+          Ajouter au devis
+        </button>
       )}
     </section>
   );

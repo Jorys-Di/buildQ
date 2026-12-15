@@ -3,7 +3,7 @@ import { fouilleVolume } from "../engine/grosOeuvre";
 import { num, fmt } from "../format";
 import Champ from "./Champ";
 
-export default function Fouille() {
+export default function Fouille({ onAjouter }) {
   const [f, setF] = useState({
     longueur: "10", largeur: "0.5", profondeur: "0.8", foisonnement: "25",
   });
@@ -36,6 +36,13 @@ export default function Fouille() {
           <li><strong>Volume en place : {fmt(resultat.enPlace)} m³</strong></li>
           <li>Volume foisonné (à évacuer) : {fmt(resultat.foisonne)} m³</li>
         </ul>
+      )}
+      {!erreur && (
+        <button onClick={() => onAjouter({
+          designation: "Fouille (terrassement)", quantite: resultat.enPlace, unite: "m³",
+        })}>
+          Ajouter au devis
+        </button>
       )}
     </section>
   );

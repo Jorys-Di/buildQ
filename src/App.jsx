@@ -3,10 +3,9 @@ import { murSurface, murVolume, avecPertes } from "./engine/grosOeuvre";
 import Dalle from "./components/Dalle";
 import Fouille from "./components/Fouille";
 import Toiture from "./components/Toiture";
-
+import Devis from "./components/Devis";
 import "./App.css";
 
-// Un champ vide compte pour 0.
 const num = (v) => (v === "" ? 0 : Number(v));
 const fmt = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 3 });
 
@@ -17,6 +16,13 @@ export default function App() {
   const [ouvertures, setOuvertures] = useState([
     { largeur: "0.9", hauteur: "2.1", nb: "1" },
   ]);
+  const [lignes, setLignes] = useState([]);
+
+  const ajouterLigne = (ligne) =>
+    setLignes((anciennes) => [
+      ...anciennes,
+      { ...ligne, id: crypto.randomUUID(), prixUnitaire: "" },
+    ]);
 
   const changerMur = (champ, valeur) => setMur({ ...mur, [champ]: valeur });
   const changerOuverture = (i, champ, valeur) =>
@@ -25,7 +31,6 @@ export default function App() {
     setOuvertures([...ouvertures, { largeur: "", hauteur: "", nb: "1" }]);
   const retirer = (i) => setOuvertures(ouvertures.filter((_, j) => j !== i));
 
-  // On appelle les formules du moteur avec les valeurs saisies.
   let resultat = null;
   let erreur = null;
   try {
@@ -77,17 +82,28 @@ export default function App() {
       {erreur ? (
         <p className="erreur">{erreur}</p>
       ) : (
-        <ul>
-          <li>Surface brute : {fmt(resultat.surface.brute)} m²</li>
-          <li>Ouvertures déduites : {fmt(resultat.surface.deductions)} m²</li>
-          <li><strong>Surface nette : {fmt(resultat.surface.nette)} m²</strong></li>
-          <li><strong>Volume : {fmt(resultat.volume)} m³</strong></li>
-          <li>Volume avec pertes : {fmt(resultat.avecPertes)} m³</li>
-        </ul>
+        <>
+          <ul>
+            <li>Surface brute : {fmt(resultat.surface.brute)} m²</li>
+            <li>Ouvertures déduites : {fmt(resultat.surface.deductions)} m²</li>
+            <li><strong>Surface nette : {fmt(resultat.surface.nette)} m²</strong></li>
+            <li><strong>Volume : {fmt(resultat.volume)} m³</strong></li>
+            <li>Volume avec pertes : {fmt(resultat.avecPertes)} m³</li>
+          </ul>
+          <button onClick={() => ajouterLigne({
+            designation: "Mur (surface nette)",
+            quantite: resultat.surface.nette,
+            unite: "m²",
+          })}>
+            Ajouter au devis
+          </button>
+        </>
       )}
-      <Dalle />
-      <Fouille />
-      <Toiture />
+
+      <Dalle onAjouter={ajouterLigne} />
+      <Fouille onAjouter={ajouterLigne} />
+      <Toiture onAjouter={ajouterLigne} />
+      <Devis lignes={lignes} setLignes={setLignes} />
     </main>
   );
 }
