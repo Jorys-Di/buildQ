@@ -1,16 +1,47 @@
-# React + Vite
+# BuildQ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Outil de métré pour le bâtiment : calcul des quantités (gros œuvre, toiture) et établissement d'un devis en FCFA.
 
-Currently, two official plugins are available:
+## Ce que fait BuildQ
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Mur** : surface brute, déduction des portes et fenêtres, surface nette, volume, pertes.
+- **Dalle** : volume, pertes.
+- **Fouille** : volume en place et volume foisonné (à évacuer).
+- **Toiture à deux versants** : longueur du rampant, surface de couverture, hauteur du faîtage, nombre de chevrons, nombre d'éléments de couverture avec pertes.
+- **Devis** : les quantités se transfèrent d'un clic, les prix unitaires sont saisis par l'utilisateur, avec une majoration (taxe, marge) et un total en FCFA.
 
-## React Compiler
+## Formules principales
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Ouvrage | Formule |
+|---|---|
+| Surface nette d'un mur | longueur × hauteur − ouvertures |
+| Volume d'un mur | surface nette × épaisseur |
+| Volume d'une dalle | longueur × largeur × épaisseur |
+| Volume foisonné | volume en place × (1 + foisonnement) |
+| Rampant d'un versant | (largeur / 2 + débord) / cos(pente) |
+| Hauteur du faîtage | (largeur / 2) × tan(pente) |
+| Quantité avec pertes | quantité × (1 + pertes) |
 
-## Expanding the Oxlint configuration
+## Lancer le projet
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev     # lance le site sur http://localhost:5173
+npm test        # lance les tests des formules
+```
+
+## Organisation du code
+
+- `src/engine/` : le moteur de calcul (fonctions pures, sans affichage), testé avec Vitest.
+- `src/components/` : les formulaires React qui appellent le moteur.
+
+## Limites
+
+- Les quantités sont des **estimations de métré**. Elles doivent être vérifiées par un professionnel (maçon, charpentier, bureau d'études) avant tout usage sur un vrai chantier.
+- La toiture ne gère que les **deux versants symétriques**.
+- BuildQ ne fait **pas de dimensionnement** de structure (RDM).
+- Le devis n'est pas sauvegardé : recharger la page le remet à zéro.
+
+## Prévu
+
+Calcul des matériaux (ciment, sable, gravier, parpaings), export PDF et Excel, sauvegarde des projets, fonctionnement hors connexion, autres formes de toiture.
