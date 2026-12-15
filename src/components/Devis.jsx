@@ -2,6 +2,7 @@ import { useState } from "react";
 import { totalLigne, totalDevis, majorer } from "../engine/devis";
 import { num, fmt } from "../format";
 import Champ from "./Champ";
+const fmtFcfa = (n) => Math.round(n).toLocaleString("fr-FR");
 
 export default function Devis({ lignes, setLignes }) {
   const [taxe, setTaxe] = useState("0");
@@ -48,7 +49,7 @@ export default function Devis({ lignes, setLignes }) {
                   <input type="number" step="any" min="0" value={l.prixUnitaire}
                          onChange={(e) => changerPrix(l.id, e.target.value)} />
                 </td>
-                <td>{calcul ? fmt(calcul.totaux[i]) : "—"}</td>
+                <td>{calcul ? fmtFcfa(calcul.totaux[i]) : "—"}</td>
                 <td><button onClick={() => retirer(l.id)}>Retirer</button></td>
               </tr>
             ))}
@@ -64,8 +65,8 @@ export default function Devis({ lignes, setLignes }) {
       ) : (
         calcul && (
           <ul>
-            <li>Total avant majoration : {fmt(calcul.ht)} FCFA</li>
-            <li><strong>Total final : {fmt(calcul.final)} FCFA</strong></li>
+            <li>Total avant majoration : {fmtFcfa(calcul.ht)} FCFA</li>
+            <li><strong>Total final : {fmtFcfa(calcul.final)} FCFA</strong></li>
           </ul>
         )
       )}
