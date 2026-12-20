@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { murSurface, murVolume, avecPertes } from "./engine/grosOeuvre";
+import { murSurface, murVolume, dalleVolume, avecPertes } from "./engine/grosOeuvre";
 import Dalle from "./components/Dalle";
 import Fouille from "./components/Fouille";
 import Toiture from "./components/Toiture";
+import Materiaux from "./components/Materiaux";
 import Devis from "./components/Devis";
 import "./App.css";
 
@@ -16,6 +17,9 @@ export default function App() {
   const [ouvertures, setOuvertures] = useState([
     { largeur: "0.9", hauteur: "2.1", nb: "1" },
   ]);
+  const [dalle, setDalle] = useState({
+    longueur: "4", largeur: "3", epaisseur: "0.12", pertes: "5",
+  });
   const [lignes, setLignes] = useState([]);
 
   const ajouterLigne = (ligne) =>
@@ -25,6 +29,7 @@ export default function App() {
     ]);
 
   const changerMur = (champ, valeur) => setMur({ ...mur, [champ]: valeur });
+  const changerDalle = (champ, valeur) => setDalle({ ...dalle, [champ]: valeur });
   const changerOuverture = (i, champ, valeur) =>
     setOuvertures(ouvertures.map((o, j) => (j === i ? { ...o, [champ]: valeur } : o)));
   const ajouter = () =>
@@ -46,6 +51,17 @@ export default function App() {
     resultat = { surface, volume, avecPertes: avecPertes(volume, num(mur.pertes)) };
   } catch (e) {
     erreur = e.message;
+  }
+
+  let resultatDalle = null;
+  let erreurDalle = null;
+  try {
+    const volume = dalleVolume({
+      longueur: num(dalle.longueur), largeur: num(dalle.largeur), epaisseur: num(dalle.epaisseur),
+    });
+    resultatDalle = { volume, avecPertes: avecPertes(volume, num(dalle.pertes)) };
+  } catch (e) {
+    erreurDalle = e.message;
   }
 
   const champ = (etiquette, valeur, onChange) => (
@@ -100,9 +116,13 @@ export default function App() {
         </>
       )}
 
-      <Dalle onAjouter={ajouterLigne} />
+      <Dalle dalle={dalle} onChanger={changerDalle}
+             resultat={resultatDalle} erreur={erreurDalle} onAjouter={ajouterLigne} />
       <Fouille onAjouter={ajouterLigne} />
       <Toiture onAjouter={ajouterLigne} />
+      <Materiaux volumeDalle={resultatDalle?.volume ?? null}
+                 surfaceMur={resultat?.surface.nette ?? null}
+                 onAjouter={ajouterLigne} />
       <Devis lignes={lignes} setLignes={setLignes} />
     </main>
   );
