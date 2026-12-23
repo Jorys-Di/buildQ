@@ -18,3 +18,10 @@ export function majorer(montant, pct) {
   verifier("pct", pct);
   return montant * (1 + pct / 100);
 }
+// Quantité d'une ligne de devis : trois décimales, comme à l'affichage,
+// pour que quantité × prix unitaire se vérifie à la calculatrice.
+const DECIMALES_QUANTITE = 1000;
+export function arrondirQuantite(quantite) {
+  verifier("quantite", quantite);
+  return Math.round(quantite * DECIMALES_QUANTITE) / DECIMALES_QUANTITE;
+}

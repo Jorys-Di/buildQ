@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { totalLigne, totalDevis, majorer } from "./devis";
+import { totalLigne, totalDevis, majorer, arrondirQuantite } from "./devis";
 
 describe("devis", () => {
   it("montant d'une ligne", () => {
@@ -24,5 +24,21 @@ describe("devis", () => {
 
   it("refuse un prix négatif", () => {
     expect(() => totalLigne({ quantite: 2, prixUnitaire: -5 })).toThrow();
+  });
+
+  it("arrondit une quantité à trois décimales", () => {
+    expect(arrondirQuantite(0.6048)).toBe(0.605);   // 0,6048 → 0,605
+    expect(arrondirQuantite(1.2096)).toBe(1.21);    // 1,2096 → 1,210
+    expect(arrondirQuantite(114.31535)).toBe(114.315);
+    expect(arrondirQuantite(105)).toBe(105);        // un nombre entier ne change pas
+  });
+
+  it("montant calculé sur la quantité arrondie", () => {
+    // 0,605 × 11 250 = 6 806,25 (et non 0,6048 × 11 250 = 6 804)
+    expect(totalLigne({ quantite: arrondirQuantite(0.6048), prixUnitaire: 11250 })).toBeCloseTo(6806.25, 2);
+  });
+
+  it("refuse une quantité négative à arrondir", () => {
+    expect(() => arrondirQuantite(-1)).toThrow();
   });
 });

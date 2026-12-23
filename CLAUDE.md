@@ -9,18 +9,19 @@ Jorys est étudiant en informatique et débutant en React : il apprend en constr
 ## Commandes
 
 - `npm run dev` : lance le site (http://localhost:5173)
-- `npm test` : lance les tests Vitest (24 tests, 4 fichiers au dernier passage)
+- `npm test` : lance les tests Vitest (27 tests, 4 fichiers au dernier passage)
 
 ## Architecture
 
 - `src/engine/` : moteur de calcul, fonctions pures sans affichage, toutes testées.
   - `grosOeuvre.js` : mur (surface nette avec déduction des ouvertures, volume), dalle, fouille (foisonnement), pertes. Exporte aussi `verifier` (garde-fou : refuse valeurs négatives ou non numériques).
   - `toiture.js` : toiture à deux versants symétriques (rampant = projection / cos(pente), surface, faîtage), chevrons par versant, nombre d'éléments de couverture.
-  - `devis.js` : montant d'une ligne, total, majoration en %.
+  - `devis.js` : montant d'une ligne, total, majoration en %, arrondi des quantités à trois décimales (appliqué dans `ajouterLigne`).
   - `materiaux.js` : matériaux du béton (sacs de ciment, sable, gravier, eau), nombre de parpaings.
 - `src/components/` : formulaires React (`Dalle`, `Fouille`, `Toiture`, `Materiaux`, `Devis`), `Champ` (case de saisie réutilisable) et `ChampLie` (case qui suit un autre formulaire tant que l'utilisateur n'y tape rien).
 - `src/App.jsx` : formulaire du mur, valeurs et calcul de la dalle (transmis à `Dalle` et `Materiaux`), état des lignes du devis (`lignes`, `ajouterLigne`), assemblage de la page.
-- `src/format.js` : `num` (champ vide = 0) et `fmt` (nombres à la française).
+- `src/format.js` : `num` (champ vide = 0), `fmt` (nombres à la française) et `dateDuJour`.
+- `src/App.css` : contient le style d'impression (`@media print`). Classe `ecran` = caché sur papier, `papier` = visible seulement sur papier.
 
 ## Conventions
 
@@ -38,11 +39,13 @@ Jorys est étudiant en informatique et débutant en React : il apprend en constr
 
 ## État actuel
 
-Fait et envoyé sur GitHub : moteur gros œuvre, toiture, devis, formulaires mur, dalle, fouille, toiture, devis en FCFA, README, calcul des matériaux relié automatiquement à la dalle (volume sans pertes) et au mur (surface nette). Les pertes des matériaux ont leur propre case.
+Fait et envoyé sur GitHub : moteur gros œuvre, toiture, devis, formulaires mur, dalle, fouille, toiture, devis en FCFA, README, calcul des matériaux relié automatiquement à la dalle (volume sans pertes) et au mur (surface nette), export PDF du devis par l'impression du navigateur (`window.print()`, sans bibliothèque), quantités du devis arrondies à trois décimales. Les pertes des matériaux ont leur propre case.
+
+À trancher sur le devis imprimé : la ligne « Taxe / marge » révèle la marge au client ; une ligne sans prix s'imprime à 0 FCFA ; ajouter « Dalle (béton) » et ses matériaux compte le béton deux fois.
 
 ## Suite prévue
 
-1. Exporter le devis en PDF et Excel.
+1. Exporter le devis en Excel.
 2. Sauvegarder les projets (d'abord `localStorage`), puis fonctionnement hors connexion (PWA).
 3. Autres formes de toiture (à un versant, à quatre pentes).
 4. Mettre à jour le README au fil des ajouts.

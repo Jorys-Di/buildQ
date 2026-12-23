@@ -45,3 +45,51 @@ th, td {
 td input { 
   width: 8rem; 
 }
+
+/* Impression et export PDF : seul le devis sort, en noir sur blanc. */
+.papier {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 2cm;
+  }
+  :root {
+    --text: #000;
+    --text-h: #000;
+    --bg: #fff;
+    --border: #999;
+    color-scheme: light;
+  }
+  #root {
+    display: block;
+    min-height: 0;
+    border: none;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  main > :not(.devis),
+  .ecran {
+    display: none;
+  }
+  .devis {
+    margin-top: 0;
+  }
+  p.papier,
+  li.papier {
+    display: revert;
+  }
+  span.papier {
+    display: inline;
+  }
+  .note {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}

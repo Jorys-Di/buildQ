@@ -9,7 +9,7 @@ Outil de métré pour le bâtiment : calcul des quantités (gros œuvre, toiture
 - **Fouille** : volume en place et volume foisonné (à évacuer).
 - **Toiture à deux versants** : longueur du rampant, surface de couverture, hauteur du faîtage, nombre de chevrons, nombre d'éléments de couverture avec pertes.
 - **Matériaux** : sacs de ciment, sable, gravier et eau pour le béton de la dalle, nombre de parpaings pour le mur. Les quantités suivent les formulaires Dalle et Mur, et peuvent être remplacées à la main. Le dosage est un exemple modifiable, à faire valider.
-- **Devis** : les quantités se transfèrent d'un clic, les prix unitaires sont saisis par l'utilisateur, avec une majoration (taxe, marge) et un total en FCFA.
+- **Devis** : les quantités se transfèrent d'un clic, les prix unitaires sont saisis par l'utilisateur, avec une majoration (taxe, marge) et un total en FCFA. Le devis s'imprime ou s'enregistre en PDF depuis la fenêtre d'impression du navigateur.
 
 ## Formules principales
 
@@ -47,4 +47,4 @@ npm test        # lance les tests des formules
 
 ## Prévu
 
-Export PDF et Excel, sauvegarde des projets, fonctionnement hors connexion, autres formes de toiture.
+Export Excel, sauvegarde des projets, fonctionnement hors connexion, autres formes de toiture.

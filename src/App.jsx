@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { murSurface, murVolume, dalleVolume, avecPertes } from "./engine/grosOeuvre";
+import { arrondirQuantite } from "./engine/devis";
 import Dalle from "./components/Dalle";
 import Fouille from "./components/Fouille";
 import Toiture from "./components/Toiture";
@@ -25,7 +26,12 @@ export default function App() {
   const ajouterLigne = (ligne) =>
     setLignes((anciennes) => [
       ...anciennes,
-      { ...ligne, id: crypto.randomUUID(), prixUnitaire: "" },
+      {
+        ...ligne,
+        quantite: arrondirQuantite(ligne.quantite),
+        id: crypto.randomUUID(),
+        prixUnitaire: "",
+      },
     ]);
 
   const changerMur = (champ, valeur) => setMur({ ...mur, [champ]: valeur });
